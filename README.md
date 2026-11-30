@@ -40,11 +40,11 @@ Scholarship Finder brings the listings together, matches them to each student's 
 
 ## Getting started
 
-Setup instructions will be added once the team has the Docker environment working during Sprint 1. The goal is a single command that starts the whole stack:
+Install Git and Docker Desktop (Windows users need the WSL2 backend), then from the repo root:
 
     docker compose up --build
 
-To prepare, install Git and Docker Desktop (Windows users need WSL2 enabled). Never commit a `.env` file or real API keys.
+The site is at http://localhost:8080. The full setup and the checks that confirm it is running are in [docs/setup.md](docs/setup.md). Never commit a `.env` file or real API keys.
 
 ## Planned project structure
 
