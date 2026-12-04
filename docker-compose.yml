@@ -4,5 +4,10 @@ services:
   web:
     build:
       context: ./frontend
+      args:
+        # The backend API URL the browser uses. To change it, set
+        # VITE_API_BASE_URL in your shell or in a .env file next to this file.
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000}
     ports:
       - "8080:80"
+      
