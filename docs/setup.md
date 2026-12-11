@@ -2,7 +2,7 @@
 
 This is the setup that is in the repo today. One Docker Compose project, `essdev-scholarship-tracker`, builds the React app and serves it. You do not need Node.js installed on your machine. The image builds the site, then nginx serves the result.
 
-When it is working, [http://localhost:8080](http://localhost:8080) is a blank white page with the word **essdev** in the center.
+When it is working, [http://localhost:8080](http://localhost:8080) shows the Scholarship Finder layout: a header, a navigation bar (Dashboard, Discover, Matches, Tracker, Profile) and a **Dashboard** heading.
 
 ## What to install
 
@@ -12,7 +12,7 @@ When it is working, [http://localhost:8080](http://localhost:8080) is a blank wh
 
 Start Docker Desktop and wait until it says the engine is running before you use any `docker` command. If the engine is stopped, commands fail with `failed to connect to the docker API` and a missing `dockerDesktopLinuxEngine` pipe.
 
-A browser is the only other thing you need. No `.env` file is required for this setup.
+A browser is the only other thing you need. No `.env` file is required for this setup. The backend API URL defaults to `http://localhost:8000`; see [Frontend environment variables](#frontend-environment-variables) to change it.
 
 ## Get the code
 
@@ -39,7 +39,7 @@ docker compose up --build -d
 
 ## Check that it is actually running
 
-1. Open [http://localhost:8080](http://localhost:8080). The page title is `essdev`, and the only visible text is **essdev**, centered on a white page.
+1. Open [http://localhost:8080](http://localhost:8080). The page title is `essdev`, and you land on the Scholarship Finder **Dashboard** page, with the header and the navigation bar. Clicking a link in the navigation bar switches the page and underlines the active link. The Discover page loads scholarships from the backend API. This Docker setup does not include the API yet, so Discover shows "Scholarships could not be loaded" until the API is running at the address in `VITE_API_BASE_URL`. That message is expected here.
 2. In another terminal, from the repo folder:
 
 ```powershell
@@ -54,7 +54,7 @@ A quick HTTP check from PowerShell:
 (Invoke-WebRequest -Uri http://localhost:8080 -UseBasicParsing).StatusCode
 ```
 
-`200` means nginx answered. If the browser still looks empty, hard-refresh the page. The word `essdev` is drawn by the React app after the page loads, so a cached blank response can linger for a moment.
+`200` means nginx answered. If the browser still looks empty, hard-refresh the page. The layout is drawn by the React app after the page loads, so a cached blank response can linger for a moment.
 
 Follow the container log if the page does not come up:
 
@@ -80,10 +80,26 @@ docker compose down
 
 * The build context is `frontend/`.
 * `frontend/Dockerfile` uses Node 24 to run `npm ci` and `npm run build`.
+* Compose passes the backend API URL to that build as the `VITE_API_BASE_URL` build argument.
 * The built files in `dist` are copied into an nginx 1.27 image, which listens on port 80 inside the container.
 * Compose publishes that port on your machine as **8080**.
 
 Only this web container exists right now. The database, API, and other services described in the README are not part of this setup yet.
+
+## Frontend environment variables
+
+The frontend reads one variable, `VITE_API_BASE_URL`: the address the browser uses to reach the backend API. It defaults to `http://localhost:8000`.
+
+Vite writes `VITE_` variables into the JavaScript bundle when the app is built, not when the container starts. So to change the URL for Docker, set it and rebuild:
+
+```powershell
+$env:VITE_API_BASE_URL = "http://localhost:9000"
+docker compose up --build
+```
+
+Or put `VITE_API_BASE_URL=http://localhost:9000` in a `.env` file in the repo root, next to `docker-compose.yml`. Never commit `.env`.
+
+For working on the frontend without Docker (with hot reload), see [frontend.md](frontend.md).
 
 ## If it does not work
 
@@ -111,7 +127,7 @@ The site would then be at [http://localhost:8081](http://localhost:8081). Leave 
 
 **The container is Up, but the browser cannot connect.** Confirm you are using `http://localhost:8080`, not port 80, and that `docker compose ps` shows `8080->80`. Then read `docker compose logs web`.
 
-**The page loads and stays blank, with no word in the center.** Reload without cache. If it is still blank, rebuild so the latest frontend is what nginx is serving:
+**The page loads and stays blank, with no header or navigation.** Reload without cache. If it is still blank, rebuild so the latest frontend is what nginx is serving:
 
 ```powershell
 docker compose down
@@ -124,3 +140,4 @@ docker compose up --build
 docker compose -p essdev down
 docker compose up --build
 ```
+
