@@ -1,0 +1,556 @@
+[
+  {
+    "schema_version": "0.1.0",
+    "id": "queens-mclean-family-award-in-student-design",
+    "name": "McLean Family Award in Student Design",
+    "institution": "Queen's University",
+    "description": "Recognizes upper-year Smith Engineering students actively involved on a student design team.",
+    "established": "2007-03",
+    "last_revised": null,
+    "established_by": "The McLean family, in honour of Kenneth McLean, B.Sc. Engineering Physics 2005 (Queen's Solar Vehicle Team, 2001-2005)",
+    "amount": {
+      "status": "unknown",
+      "currency": "CAD",
+      "value": null,
+      "min_value": null,
+      "max_value": null,
+      "notes": "Amount not stated on the source page."
+    },
+    "number_of_awards": null,
+    "renewable": null,
+    "eligibility": {
+      "requirements": [
+        {
+          "field": "faculty_or_school",
+          "operator": "eq",
+          "value": "Smith Engineering",
+          "description": "Student in Smith Engineering"
+        },
+        {
+          "field": "year_enrolled",
+          "operator": "qualitative",
+          "value": "upper-year",
+          "description": "Upper-year student"
+        },
+        {
+          "field": "cumulative_average_min_percent",
+          "operator": "gte",
+          "value": 65,
+          "description": "Cumulative average of at least 65%"
+        },
+        {
+          "field": "involvement",
+          "operator": "qualitative",
+          "value": "actively involved on a student design team",
+          "description": "Actively involved on a student design team"
+        }
+      ],
+      "preferences": [
+        {
+          "field": "involvement",
+          "operator": "qualitative",
+          "value": "member of the Solar Team",
+          "description": "Preference for members of the Solar Team"
+        },
+        {
+          "field": "home_region",
+          "operator": "not_in",
+          "value": [
+            "Ontario"
+          ],
+          "description": "Preference for students whose address on admission to Queen's was outside Ontario"
+        }
+      ]
+    },
+    "selection": {
+      "criteria": [],
+      "tiebreakers": [],
+      "committee": null,
+      "notes": null
+    },
+    "application": {
+      "required": true,
+      "materials": [
+        {
+          "type": "letter_of_application",
+          "count": null,
+          "description": null
+        },
+        {
+          "type": "endorsement_letter",
+          "count": 1,
+          "description": "Written endorsement from a design team faculty member"
+        }
+      ],
+      "submit_to": "Smith Engineering",
+      "deadline": {
+        "recurring": {
+          "frequency": "annual",
+          "month": 3,
+          "day": 31
+        },
+        "confirmed": null,
+        "notes": null
+      },
+      "notes": null
+    },
+    "additional_benefits": [],
+    "sources": [
+      {
+        "url": "https://www.queensu.ca/registrar/financial-aid/application-required/current-students/scholarships-awards",
+        "title": "Scholarships & Awards | Registrar & Financial Aid Services (Queen's University)",
+        "role": "official_listing",
+        "retrieved_on": "2026-12-08"
+      }
+    ],
+    "verification": {
+      "status": "extracted_pending_review",
+      "verified_on": null,
+      "verified_by": null,
+      "notes": "Extracted from the official listing; needs a human check against the live page before status=verified."
+    },
+    "data_use": {
+      "internal_only": true,
+      "reuse_permission": "not_established",
+      "notes": "Internal development only until reuse permission is established."
+    },
+    "record_updated_on": "2026-12-09"
+  },
+  {
+    "schema_version": "0.1.0",
+    "id": "queens-expo-86-award",
+    "name": "Expo '86 Award",
+    "institution": "Queen's University",
+    "description": "Commemorates Queen's fourth-place finish at the Innovative Vehicle Design Competition held at Expo '86 in Vancouver.",
+    "established": null,
+    "last_revised": null,
+    "established_by": null,
+    "amount": {
+      "status": "unknown",
+      "currency": "CAD",
+      "value": null,
+      "min_value": null,
+      "max_value": null,
+      "notes": "Amount not stated on the source page."
+    },
+    "number_of_awards": null,
+    "renewable": null,
+    "eligibility": {
+      "requirements": [
+        {
+          "field": "faculty_or_school",
+          "operator": "eq",
+          "value": "Smith Engineering",
+          "description": "Student in Smith Engineering"
+        },
+        {
+          "field": "program",
+          "operator": "in",
+          "value": [
+            "Mechanical Engineering",
+            "Electrical Engineering",
+            "Computer Engineering"
+          ],
+          "description": "Enrolled in Mechanical, Electrical or Computer Engineering"
+        },
+        {
+          "field": "year_entering",
+          "operator": "qualitative",
+          "value": "final year",
+          "description": "Entering the final year of the program"
+        }
+      ],
+      "preferences": []
+    },
+    "selection": {
+      "criteria": [
+        "Academic standing",
+        "Demonstrated ability in innovative engineering design",
+        "Participation in extra-curricular activities"
+      ],
+      "tiebreakers": [],
+      "committee": "Operations Committee (Scholarship), Smith Engineering",
+      "notes": "Awarded on the recommendation of the Dean in consultation with the Engineering Society."
+    },
+    "application": {
+      "required": true,
+      "materials": null,
+      "submit_to": "Smith Engineering",
+      "deadline": {
+        "recurring": {
+          "frequency": "annual",
+          "month": 3,
+          "day": 31
+        },
+        "confirmed": null,
+        "notes": null
+      },
+      "notes": null
+    },
+    "additional_benefits": [],
+    "sources": [
+      {
+        "url": "https://www.queensu.ca/registrar/financial-aid/application-required/current-students/scholarships-awards",
+        "title": "Scholarships & Awards | Registrar & Financial Aid Services (Queen's University)",
+        "role": "official_listing",
+        "retrieved_on": "2026-12-08"
+      }
+    ],
+    "verification": {
+      "status": "extracted_pending_review",
+      "verified_on": null,
+      "verified_by": null,
+      "notes": "Extracted from the official listing; needs a human check against the live page before status=verified."
+    },
+    "data_use": {
+      "internal_only": true,
+      "reuse_permission": "not_established",
+      "notes": "Internal development only until reuse permission is established."
+    },
+    "record_updated_on": "2026-12-09"
+  },
+  {
+    "schema_version": "0.1.0",
+    "id": "queens-conetec-geotechnical-award",
+    "name": "ConeTec Geotechnical Award",
+    "institution": "Queen's University",
+    "description": "Supports second- and third-year Civil or Geological Engineering students with a strong interest in geotechnical engineering and site investigations.",
+    "established": "2012-10",
+    "last_revised": "2018-09",
+    "established_by": "ConeTec Investigations Ltd.",
+    "amount": {
+      "status": "unknown",
+      "currency": "CAD",
+      "value": null,
+      "min_value": null,
+      "max_value": null,
+      "notes": "Amount not stated on the source page."
+    },
+    "number_of_awards": null,
+    "renewable": null,
+    "eligibility": {
+      "requirements": [
+        {
+          "field": "degree",
+          "operator": "eq",
+          "value": "Bachelor of Applied Science",
+          "description": "Bachelor of Applied Science degree program"
+        },
+        {
+          "field": "program",
+          "operator": "in",
+          "value": [
+            "Civil Engineering",
+            "Geological Engineering"
+          ],
+          "description": "Enrolled in Civil Engineering or Geological Engineering"
+        },
+        {
+          "field": "year_enrolled",
+          "operator": "in",
+          "value": [
+            2,
+            3
+          ],
+          "description": "Enrolled in second or third year"
+        }
+      ],
+      "preferences": []
+    },
+    "selection": {
+      "criteria": [
+        "Academic achievement",
+        "Proven leadership skills",
+        "Keen interest and aptitude for geotechnical engineering, including site investigations"
+      ],
+      "tiebreakers": [],
+      "committee": "Operations Committee (Scholarship), Smith Engineering",
+      "notes": null
+    },
+    "application": {
+      "required": true,
+      "materials": [
+        {
+          "type": "letter_of_application",
+          "count": null,
+          "description": null
+        },
+        {
+          "type": "written_submission",
+          "count": 1,
+          "description": "One to two pages on interests and engagement in geotechnical engineering and site investigations, through courses taken and co-curricular activities"
+        }
+      ],
+      "submit_to": "Smith Engineering",
+      "deadline": {
+        "recurring": {
+          "frequency": "annual",
+          "month": 9,
+          "day": 30
+        },
+        "confirmed": null,
+        "notes": null
+      },
+      "notes": null
+    },
+    "additional_benefits": [
+      "Recipients are invited to interview for a paid summer position of at least 16 weeks at one of ConeTec's field operations; accepting employment is not a condition of the award."
+    ],
+    "sources": [
+      {
+        "url": "https://www.queensu.ca/registrar/financial-aid/application-required/current-students/scholarships-awards",
+        "title": "Scholarships & Awards | Registrar & Financial Aid Services (Queen's University)",
+        "role": "official_listing",
+        "retrieved_on": "2026-12-08"
+      }
+    ],
+    "verification": {
+      "status": "extracted_pending_review",
+      "verified_on": null,
+      "verified_by": null,
+      "notes": "Extracted from the official listing; needs a human check against the live page before status=verified."
+    },
+    "data_use": {
+      "internal_only": true,
+      "reuse_permission": "not_established",
+      "notes": "Internal development only until reuse permission is established."
+    },
+    "record_updated_on": "2026-12-09"
+  },
+  {
+    "schema_version": "0.1.0",
+    "id": "queens-frank-b-lee-memorial-scholarship-in-engineering",
+    "name": "Frank B. Lee Memorial Scholarship in Engineering",
+    "institution": "Queen's University",
+    "description": "Memorial scholarship for top-ranked students entering third year of an engineering program in Smith Engineering.",
+    "established": "2001",
+    "last_revised": "2013-10",
+    "established_by": "Friends and family of Frank B. Lee, B.Sc. 1945",
+    "amount": {
+      "status": "unknown",
+      "currency": "CAD",
+      "value": null,
+      "min_value": null,
+      "max_value": null,
+      "notes": "Amount not stated on the source page."
+    },
+    "number_of_awards": null,
+    "renewable": null,
+    "eligibility": {
+      "requirements": [
+        {
+          "field": "faculty_or_school",
+          "operator": "eq",
+          "value": "Smith Engineering",
+          "description": "Student in Smith Engineering (any engineering program)"
+        },
+        {
+          "field": "year_entering",
+          "operator": "eq",
+          "value": 3,
+          "description": "Entering third year"
+        },
+        {
+          "field": "class_rank_top_percent",
+          "operator": "lte",
+          "value": 5,
+          "description": "Cumulative GPA in the top 5% of their class"
+        }
+      ],
+      "preferences": []
+    },
+    "selection": {
+      "criteria": [
+        "Academic excellence",
+        "Creative and original thinking",
+        "Proven leadership skills",
+        "Involvement in school or community activities"
+      ],
+      "tiebreakers": [
+        {
+          "field": "financial_need",
+          "operator": "qualitative",
+          "value": "demonstrated financial need",
+          "description": "Financial need decides between equally ranked candidates, if applicable"
+        }
+      ],
+      "committee": "Operations Committee (Scholarships), Smith Engineering",
+      "notes": "Consults the Office of the University Registrar, Financial Aid, and Awards if financial need is used as a deciding factor."
+    },
+    "application": {
+      "required": true,
+      "materials": [
+        {
+          "type": "letter_of_application",
+          "count": null,
+          "description": null
+        },
+        {
+          "type": "resume",
+          "count": null,
+          "description": null
+        },
+        {
+          "type": "reference_letter",
+          "count": 2,
+          "description": null
+        }
+      ],
+      "submit_to": "Smith Engineering",
+      "deadline": {
+        "recurring": {
+          "frequency": "annual",
+          "month": 3,
+          "day": 31
+        },
+        "confirmed": null,
+        "notes": null
+      },
+      "notes": null
+    },
+    "additional_benefits": [],
+    "sources": [
+      {
+        "url": "https://www.queensu.ca/registrar/financial-aid/application-required/current-students/scholarships-awards",
+        "title": "Scholarships & Awards | Registrar & Financial Aid Services (Queen's University)",
+        "role": "official_listing",
+        "retrieved_on": "2026-12-08"
+      }
+    ],
+    "verification": {
+      "status": "extracted_pending_review",
+      "verified_on": null,
+      "verified_by": null,
+      "notes": "Extracted from the official listing; needs a human check against the live page before status=verified."
+    },
+    "data_use": {
+      "internal_only": true,
+      "reuse_permission": "not_established",
+      "notes": "Internal development only until reuse permission is established."
+    },
+    "record_updated_on": "2026-12-09"
+  },
+  {
+    "schema_version": "0.1.0",
+    "id": "queens-lawrence-m-hunter-memorial-award",
+    "name": "Lawrence M. Hunter Memorial Award",
+    "institution": "Queen's University",
+    "description": "Recognizes Smith Engineering students with outstanding humanitarian contributions through volunteer activities.",
+    "established": "2007-03",
+    "last_revised": null,
+    "established_by": "John L. Hunter, B.Sc. 1969, in memory of his father, Lawrence M. Hunter, B.Sc. 1936",
+    "amount": {
+      "status": "unknown",
+      "currency": "CAD",
+      "value": null,
+      "min_value": null,
+      "max_value": null,
+      "notes": "Amount not stated on the source page."
+    },
+    "number_of_awards": null,
+    "renewable": null,
+    "eligibility": {
+      "requirements": [
+        {
+          "field": "faculty_or_school",
+          "operator": "eq",
+          "value": "Smith Engineering",
+          "description": "Student in Smith Engineering"
+        },
+        {
+          "field": "year_entering",
+          "operator": "in",
+          "value": [
+            3,
+            4
+          ],
+          "description": "Entering third or fourth year"
+        },
+        {
+          "field": "involvement",
+          "operator": "qualitative",
+          "value": "outstanding humanitarian contributions through volunteer activities within and outside the university",
+          "description": "Outstanding humanitarian contributions shown through volunteer work inside and outside the university"
+        },
+        {
+          "field": "academic_standing",
+          "operator": "qualitative",
+          "value": "satisfactory academic achievement",
+          "description": "Maintains satisfactory academic achievement"
+        },
+        {
+          "field": "received_this_award_before",
+          "operator": "eq",
+          "value": false,
+          "description": "Has not previously received this award (it may be received only once)"
+        }
+      ],
+      "preferences": [
+        {
+          "field": "prior_awards",
+          "operator": "qualitative",
+          "value": "has not received other University awards of higher value",
+          "description": "Preference for candidates who have not received other University awards of higher value"
+        }
+      ]
+    },
+    "selection": {
+      "criteria": [],
+      "tiebreakers": [],
+      "committee": null,
+      "notes": null
+    },
+    "application": {
+      "required": true,
+      "materials": [
+        {
+          "type": "letter_of_application",
+          "count": null,
+          "description": null
+        },
+        {
+          "type": "resume",
+          "count": null,
+          "description": null
+        },
+        {
+          "type": "reference_letter",
+          "count": 2,
+          "description": "One of the two must be from someone who can attest to the student's humanitarian efforts"
+        }
+      ],
+      "submit_to": "Smith Engineering",
+      "deadline": {
+        "recurring": {
+          "frequency": "annual",
+          "month": 3,
+          "day": 15
+        },
+        "confirmed": null,
+        "notes": "Applicants are students in their second or third year of studies."
+      },
+      "notes": null
+    },
+    "additional_benefits": [],
+    "sources": [
+      {
+        "url": "https://www.queensu.ca/registrar/financial-aid/application-required/current-students/scholarships-awards",
+        "title": "Scholarships & Awards | Registrar & Financial Aid Services (Queen's University)",
+        "role": "official_listing",
+        "retrieved_on": "2026-12-08"
+      }
+    ],
+    "verification": {
+      "status": "extracted_pending_review",
+      "verified_on": null,
+      "verified_by": null,
+      "notes": "Extracted from the official listing; needs a human check against the live page before status=verified."
+    },
+    "data_use": {
+      "internal_only": true,
+      "reuse_permission": "not_established",
+      "notes": "Internal development only until reuse permission is established."
+    },
+    "record_updated_on": "2026-12-09"
+  }
+]
