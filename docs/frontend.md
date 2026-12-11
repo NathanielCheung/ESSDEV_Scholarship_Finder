@@ -37,15 +37,24 @@ frontend/
     config/
       env.js            reads VITE_ environment variables in one place
     components/
+      feedback/
+        LoadingState.jsx  placeholder cards while a list loads
+        EmptyState.jsx    shown when a request worked but there is nothing to list
+        ErrorState.jsx    shown when a request fails, with a Try again button
       layout/
         AppLayout.jsx   shared shell: header, navigation, main content
         Header.jsx
         NavBar.jsx      top-level navigation links
+      scholarships/
+        ScholarshipCard.jsx      one scholarship; reusable on any page
+        formatScholarship.js     display text for amount, deadline and link
     pages/              one component per route
     services/
       apiClient.js      fetch wrapper for the backend API
+      scholarshipService.js  GET /scholarships, mapped to what the UI shows
     hooks/
       useApi.js         loads data from the API with loading and error state
+      useScholarships.js  loads scholarships, with loading, error and retry
 ```
 
 What goes where:
@@ -61,6 +70,20 @@ What goes where:
 1. Create `src/pages/MyPage.jsx`.
 2. Add a route for it in `src/App.jsx`, inside the `AppLayout` route so it gets the header and navigation.
 3. If it needs a link in the navigation bar, add it to `NAV_ITEMS` in `src/components/layout/NavBar.jsx`.
+
+## Showing scholarships from the API
+
+The Discover page (`pages/ScholarshipsPage.jsx`) gets its data through three layers:
+
+1. `services/scholarshipService.js` calls `GET /scholarships` with `apiRequest` and turns each record into the shape the UI uses.
+2. `hooks/useScholarships.js` runs that call and tracks `status` (`loading`, `success` or `error`), the scholarships, and a `reload` function.
+3. The page shows `LoadingState`, `ErrorState`, `EmptyState` or a grid of `ScholarshipCard` components.
+
+No scholarship records are stored in the frontend. A field the API does not provide stays empty, and the card shows "Not listed" instead of a made-up amount or deadline.
+
+The API field names the frontend expects are listed in `FIELD_ALIASES` at the top of `scholarshipService.js`. If the backend schema changes, change them there. The backend also has to allow cross-origin requests (CORS) from the site's address: `http://localhost:8080` for Docker, `http://localhost:5173` for `npm run dev`.
+
+To show scholarships on another page, call `useScholarships()` and render each one with `ScholarshipCard`.
 
 ## Environment variables
 

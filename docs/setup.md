@@ -2,7 +2,7 @@
 
 This is the setup that is in the repo today. One Docker Compose project, `essdev-scholarship-tracker`, builds the React app and serves it. You do not need Node.js installed on your machine. The image builds the site, then nginx serves the result.
 
-When it is working, [http://localhost:8080](http://localhost:8080) shows the Scholarship Finder layout: a header, a navigation bar (Home, Scholarships, Tracker) and a **Welcome** heading.
+When it is working, [http://localhost:8080](http://localhost:8080) shows the Scholarship Finder layout: a header, a navigation bar (Dashboard, Discover, Matches, Tracker, Profile) and a **Dashboard** heading.
 
 ## What to install
 
@@ -39,7 +39,7 @@ docker compose up --build -d
 
 ## Check that it is actually running
 
-1. Open [http://localhost:8080](http://localhost:8080). The page title is `essdev`, and you see the Scholarship Finder header, the navigation bar and a **Welcome** heading. Clicking Scholarships or Tracker switches the page and underlines the active link.
+1. Open [http://localhost:8080](http://localhost:8080). The page title is `essdev`, and you land on the Scholarship Finder **Dashboard** page, with the header and the navigation bar. Clicking a link in the navigation bar switches the page and underlines the active link. The Discover page loads scholarships from the backend API. This Docker setup does not include the API yet, so Discover shows "Scholarships could not be loaded" until the API is running at the address in `VITE_API_BASE_URL`. That message is expected here.
 2. In another terminal, from the repo folder:
 
 ```powershell

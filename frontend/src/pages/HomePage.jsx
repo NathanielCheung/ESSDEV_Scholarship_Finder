@@ -1,9 +1,9 @@
 export default function HomePage() {
   return (
     <section>
-      <h1 className="text-2xl font-bold">Welcome</h1>
+      <h1 className="text-2xl font-bold">Dashboard</h1>
       <p className="mt-2 text-gray-600">
-        Find scholarships you qualify for and track every application in one place.
+        A summary of your saved scholarships and upcoming deadlines will appear here.
       </p>
     </section>
   )
