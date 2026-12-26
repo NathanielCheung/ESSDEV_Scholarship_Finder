@@ -1,0 +1,762 @@
+{
+  "$defs": {
+    "Amount": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "fixed",
+            "range",
+            "variable",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "currency": {
+          "const": "CAD",
+          "title": "Currency",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "min_value": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Min Value"
+        },
+        "max_value": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Max Value"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "status",
+        "currency",
+        "value",
+        "min_value",
+        "max_value",
+        "notes"
+      ],
+      "title": "Amount",
+      "type": "object"
+    },
+    "Application": {
+      "additionalProperties": false,
+      "properties": {
+        "required": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Required"
+        },
+        "materials": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Material"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Materials"
+        },
+        "submit_to": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Submit To"
+        },
+        "deadline": {
+          "$ref": "#/$defs/Deadline"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "required",
+        "materials",
+        "submit_to",
+        "deadline",
+        "notes"
+      ],
+      "title": "Application",
+      "type": "object"
+    },
+    "ConfirmedDeadline": {
+      "additionalProperties": false,
+      "description": "A specific dated deadline someone confirmed for a given cycle.",
+      "properties": {
+        "deadline_date": {
+          "format": "date",
+          "title": "Deadline Date",
+          "type": "string"
+        },
+        "confirmed_on": {
+          "format": "date",
+          "title": "Confirmed On",
+          "type": "string"
+        },
+        "source_url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "title": "Source Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "deadline_date",
+        "confirmed_on",
+        "source_url"
+      ],
+      "title": "ConfirmedDeadline",
+      "type": "object"
+    },
+    "Criterion": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "$ref": "#/$defs/CriterionField"
+        },
+        "operator": {
+          "$ref": "#/$defs/Operator"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          ],
+          "title": "Value"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "operator",
+        "value",
+        "description"
+      ],
+      "title": "Criterion",
+      "type": "object"
+    },
+    "CriterionField": {
+      "enum": [
+        "faculty_or_school",
+        "degree",
+        "program",
+        "year_entering",
+        "year_enrolled",
+        "cumulative_average_min_percent",
+        "class_rank_top_percent",
+        "academic_standing",
+        "involvement",
+        "home_region",
+        "financial_need",
+        "prior_awards",
+        "received_this_award_before",
+        "other"
+      ],
+      "title": "CriterionField",
+      "type": "string"
+    },
+    "DataUse": {
+      "additionalProperties": false,
+      "properties": {
+        "internal_only": {
+          "title": "Internal Only",
+          "type": "boolean"
+        },
+        "reuse_permission": {
+          "enum": [
+            "not_established",
+            "granted",
+            "denied"
+          ],
+          "title": "Reuse Permission",
+          "type": "string"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "internal_only",
+        "reuse_permission",
+        "notes"
+      ],
+      "title": "DataUse",
+      "type": "object"
+    },
+    "Deadline": {
+      "additionalProperties": false,
+      "properties": {
+        "recurring": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RecurringDeadline"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "confirmed": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ConfirmedDeadline"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "recurring",
+        "confirmed",
+        "notes"
+      ],
+      "title": "Deadline",
+      "type": "object"
+    },
+    "Eligibility": {
+      "additionalProperties": false,
+      "properties": {
+        "requirements": {
+          "items": {
+            "$ref": "#/$defs/Criterion"
+          },
+          "title": "Requirements",
+          "type": "array"
+        },
+        "preferences": {
+          "items": {
+            "$ref": "#/$defs/Criterion"
+          },
+          "title": "Preferences",
+          "type": "array"
+        }
+      },
+      "required": [
+        "requirements",
+        "preferences"
+      ],
+      "title": "Eligibility",
+      "type": "object"
+    },
+    "Material": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/MaterialType"
+        },
+        "count": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Count"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Description"
+        }
+      },
+      "required": [
+        "type",
+        "count",
+        "description"
+      ],
+      "title": "Material",
+      "type": "object"
+    },
+    "MaterialType": {
+      "enum": [
+        "letter_of_application",
+        "resume",
+        "reference_letter",
+        "endorsement_letter",
+        "written_submission",
+        "other"
+      ],
+      "title": "MaterialType",
+      "type": "string"
+    },
+    "Operator": {
+      "enum": [
+        "eq",
+        "in",
+        "not_in",
+        "gte",
+        "lte",
+        "between",
+        "qualitative"
+      ],
+      "title": "Operator",
+      "type": "string"
+    },
+    "RecurringDeadline": {
+      "additionalProperties": false,
+      "description": "A date that repeats yearly per the source. NOT a confirmed date.",
+      "properties": {
+        "frequency": {
+          "const": "annual",
+          "title": "Frequency",
+          "type": "string"
+        },
+        "month": {
+          "maximum": 12,
+          "minimum": 1,
+          "title": "Month",
+          "type": "integer"
+        },
+        "day": {
+          "maximum": 31,
+          "minimum": 1,
+          "title": "Day",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "frequency",
+        "month",
+        "day"
+      ],
+      "title": "RecurringDeadline",
+      "type": "object"
+    },
+    "Selection": {
+      "additionalProperties": false,
+      "properties": {
+        "criteria": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Criteria",
+          "type": "array"
+        },
+        "tiebreakers": {
+          "items": {
+            "$ref": "#/$defs/Criterion"
+          },
+          "title": "Tiebreakers",
+          "type": "array"
+        },
+        "committee": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Committee"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "criteria",
+        "tiebreakers",
+        "committee",
+        "notes"
+      ],
+      "title": "Selection",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "title": "Url",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "official_listing",
+            "official_supporting",
+            "secondary"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "retrieved_on": {
+          "format": "date",
+          "title": "Retrieved On",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "title",
+        "role",
+        "retrieved_on"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "Verification": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "unverified",
+            "extracted_pending_review",
+            "verified",
+            "outdated"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "verified_on": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Verified On"
+        },
+        "verified_by": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Verified By"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "status",
+        "verified_on",
+        "verified_by",
+        "notes"
+      ],
+      "title": "Verification",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "maxLength": 100,
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "institution": {
+      "minLength": 1,
+      "title": "Institution",
+      "type": "string"
+    },
+    "description": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Description"
+    },
+    "established": {
+      "anyOf": [
+        {
+          "pattern": "^\\d{4}(-(0[1-9]|1[0-2]))?$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Established"
+    },
+    "last_revised": {
+      "anyOf": [
+        {
+          "pattern": "^\\d{4}(-(0[1-9]|1[0-2]))?$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Last Revised"
+    },
+    "established_by": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Established By"
+    },
+    "amount": {
+      "$ref": "#/$defs/Amount"
+    },
+    "number_of_awards": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Number Of Awards"
+    },
+    "renewable": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Renewable"
+    },
+    "eligibility": {
+      "$ref": "#/$defs/Eligibility"
+    },
+    "selection": {
+      "$ref": "#/$defs/Selection"
+    },
+    "application": {
+      "$ref": "#/$defs/Application"
+    },
+    "additional_benefits": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Additional Benefits",
+      "type": "array"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/Source"
+      },
+      "minItems": 1,
+      "title": "Sources",
+      "type": "array"
+    },
+    "verification": {
+      "$ref": "#/$defs/Verification"
+    },
+    "data_use": {
+      "$ref": "#/$defs/DataUse"
+    },
+    "record_updated_on": {
+      "format": "date",
+      "title": "Record Updated On",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "institution",
+    "description",
+    "established",
+    "last_revised",
+    "established_by",
+    "amount",
+    "number_of_awards",
+    "renewable",
+    "eligibility",
+    "selection",
+    "application",
+    "additional_benefits",
+    "sources",
+    "verification",
+    "data_use",
+    "record_updated_on"
+  ],
+  "title": "ScholarshipRecord",
+  "type": "object"
+}
