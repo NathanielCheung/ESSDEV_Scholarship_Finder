@@ -2,7 +2,7 @@
 
 A web platform that helps Queen's engineering students find scholarships they are eligible for and keep track of every application in one place. Built by the ESSDev Scholarship Finder team (2026 to 2027), the software development team of the Engineering Society at Queen's University.
 
-**Status:** early development. We are finishing research and setting up the project skeleton.
+**Status:** M1 is partly done. The React site runs in Docker, and the repo has a draft scholarship schema plus 5 internal Queen’s sample awards. The FastAPI backend, MongoDB, seed command, and matching rules are not in the repo yet, so Discover cannot show those awards.
 
 ## Why this exists
 
@@ -13,15 +13,15 @@ Scholarship Finder brings the listings together, matches them to each student's 
 ## What it does
 
 * **Discover:** a database of verified scholarships from official, open, and permission based sources, with Queen's University scholarships and awards at the core. Every listing shows where it came from and when it was last verified.
-* **Match:** personalized recommendations with a match score and a plain language explanation of why a scholarship fits, or why a student does not qualify.
+* **Match:** rule-based recommendations with a plain language explanation of why a scholarship fits, why a student does not qualify, or why a criterion still needs review.
 * **Track:** save scholarships, follow application statuses from Saved to Awarded, keep document checklists, and get reminders for deadlines and renewals.
 * **Trust:** dead link checks, automatic archiving after deadlines, a "report outdated listing" option, and admin review before submitted listings go live.
 
 ## How matching works
 
-1. **Hard filters.** Rules remove anything the student cannot qualify for, such as the wrong year of study, program, or residency status.
-2. **AI ranking.** An LLM compares the student's profile with each remaining listing and produces a score.
-3. **Clear reasons.** Each result explains the match. The AI only uses verified, normalized listing data and never invents eligibility criteria.
+1. **Hard filters.** Rules remove anything the student cannot qualify for, such as the wrong year of study, program, or faculty.
+2. **Unknown criteria stay unknown.** If the student profile or the award is missing a required fact, the result is "needs review", not a guess.
+3. **Clear reasons.** Each result explains the match. Preferences can affect ranking, but they are not treated as mandatory requirements.
 
 ## Data principles
 
@@ -29,38 +29,77 @@ Scholarship Finder brings the listings together, matches them to each student's 
 * We do not scrape sites whose terms forbid it.
 * We store a concise listing and link back to the official application page instead of copying whole websites.
 * Accuracy and current deadlines matter more than the size of the database.
+* The current Queen’s sample awards are for internal development only. Do not publish them or deploy live scraping without reuse permission.
+* Unknown amounts, deadlines, and criteria stay empty. Do not invent them.
 
 ## Tech stack
 
-* **Frontend:** React with JavaScript, Vite, and Tailwind
-* **Backend:** Python with FastAPI
-* **Database:** PostgreSQL with pgvector, plus Redis
-* **AI:** Claude API
-* **Infrastructure:** Docker, GitHub Actions for CI, and Azure for hosting
+* **Frontend:** React with JavaScript, Vite, Tailwind, and React Router
+* **Backend:** Python with FastAPI (planned; not in the repo yet)
+* **Database:** MongoDB with PyMongo (planned; not in the repo yet)
+* **Data:** Pydantic schema, JSON sample awards, and validation scripts
+* **Matching:** Python eligibility rules (planned; not in the repo yet)
+* **Infrastructure:** Docker Compose for local development. CI and hosting are still to be set up.
+
+## What is in the repo now
+
+* `frontend/` — React app with Dashboard, Discover, Matches, Tracker, and Profile pages
+* `scholarship.py`, `scholarship.schema.json`, `SCHOLARSHIP_SCHEMA.md` — draft shared schema
+* `queens_sample.json` — 5 internal Queen’s sample awards
+* `validate_dataset.py`, `test_scholarship_schema.py` — validation and schema tests
+* `docker-compose.yml` — starts the frontend only
+* `docs/setup.md` — Docker setup and checks
+* `docs/frontend.md` — frontend development notes
+
+The schema notes still point at `schema/`, `data/`, and `scripts/`. Those folders are not in the repo yet, so the validator and tests cannot be run with the paths written in those files.
 
 ## Getting started
 
-Install Git and Docker Desktop (Windows users need the WSL2 backend), then from the repo root:
+Install Git and Docker Desktop. On Windows, use the WSL2 backend. Then from the repo root:
 
-    docker compose up --build
+```powershell
+docker compose up --build
+```
 
-The site is at http://localhost:8080. The full setup and the checks that confirm it is running are in [docs/setup.md](docs/setup.md). Never commit a `.env` file or real API keys.
+Open [http://localhost:8080](http://localhost:8080). You should see the Scholarship Finder layout and the Dashboard page. Discover will say scholarships could not be loaded until the API is running at `http://localhost:8000`. That is expected with the current setup.
 
-## Planned project structure
+Full Docker checks are in [docs/setup.md](docs/setup.md). Frontend work without Docker is in [docs/frontend.md](docs/frontend.md).
 
-This will be finalized as the team sets up the repo.
+Never commit a `.env` file or real API keys. The frontend reads `VITE_API_BASE_URL`, which defaults to `http://localhost:8000`.
 
-    frontend/    React app
-    backend/     FastAPI app and tests
-    docs/        Data schema and team decisions
-    .github/     CI workflow, pull request and issue templates
+## Current pages
+
+* `/dashboard` — placeholder summary
+* `/discover` — scholarship list; calls `GET /scholarships`
+* `/matches` — placeholder
+* `/tracker` — placeholder
+* `/profile` — placeholder
+
+## Still needed for M1
+
+M1 is done when a clean clone can start the stack, the database health check passes, and Discover shows the 3 to 5 sample award names.
+
+* FastAPI with `GET /health` and `GET /scholarships`
+* MongoDB in Docker Compose, plus a repeatable seed command
+* Schema, sample data, and tests moved to the paths the validator expects
+* Discover updated to read the real sample fields, including award name and institution
+* Extraction notes for the sample awards
+* Fictional profiles and program/year matching rules
+* README and basic CI kept in sync with the working stack
 
 ## Contributing
 
-We work in small pull requests. Pick a task from Linear, create a branch, open a pull request, and get one review before merging. A CONTRIBUTING.md with the full workflow will be added during Sprint 1.
+We work in small pull requests. Pick a task from Linear, create a branch, open a pull request, and get one review before merging.
 
 ## Roadmap
 
-* **Sprint 1:** an end to end skeleton that runs with one command, with seeded scholarships shown in the app
-* **MVP:** student profiles, search and filters, AI matching, the application tracker, reminders, and admin verification, with about 100 accurate scholarships from 3 to 5 approved sources
-* **Later:** resume and document management, a browser extension for saving scholarships found elsewhere, a scholarship provider portal, application analytics, and support for other faculties and universities
+* **M1 Foundation:** local demo with 3 to 5 Queen’s sample awards shown through MongoDB, FastAPI, and React
+* **M2 Break prototype:** one independent piece per developer, using 20 to 30 sample awards
+* **M3 Integration:** fictional profile, sample awards, and explained matches in one local demo
+* **M4 Core platform:** profiles, discovery, and approved ingestion
+* **M5 Rule-based matching:** ranked recommendations with reasons
+* **M6 Tracker:** saved awards, statuses, checklists, and deadlines
+* **M7 Beta:** deployment, pilot, and fixes
+* **M8 Launch:** release and handover
+
+Launch target: about 100 verified scholarships from approved sources, search and filters, profiles, explainable matching, and application tracking. Students apply on the official provider sites.
